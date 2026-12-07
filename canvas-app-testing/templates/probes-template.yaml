@@ -1,0 +1,106 @@
+# <slug>.probes.yaml: machine version of test-plan-<slug>.md
+# Format: ../references/probe-pack.md. Never put passwords, tokens or cookies in this file.
+schema: canvas-probes/v1
+slug: <slug>
+requirement: "<requirement title or file>"
+criteria: [AC1, R1]
+
+app:
+  name: <App name>
+  app_id: <app-id>
+  environment: <env-id>
+  tenant_id: <tenant-id>
+  source: canvas/<app-folder>          # optional
+run_in: play                           # play | studio-preview
+test_data: delete                      # delete | keep
+checklist: build-spec.md               # optional, when called from canvas-app-build
+
+users:
+  officer: { login: <test user UPN>, role: <role> }
+
+matrix:
+  themes: [Light, Dark]
+  text_sizes: [Default, Large]
+
+tokens: <design rules file, optional – e.g. design-guardrail.md>
+
+preflight:
+  - id: PF-01
+    describe: the app opens on its first screen
+    kind: ui.visible
+    target: { role: heading, name: "<first screen title>" }
+    on_fail: block-all:app-not-reachable
+  - id: PF-02
+    describe: the change under test is deployed
+    open: [{ click: { role: button, name: "<nav button>" } }]
+    kind: ui.visible
+    target: { role: button, name: "<new control>" }
+    on_fail: block-all:feature-not-deployed
+  - id: PF-03
+    describe: test record <name> exists
+    kind: dv.count
+    table: <entity set name>
+    filter: "<logical column> eq '<value>'"
+    expect: { min: 1 }
+    on_fail: block-cases:fixture-missing:[TC-<slug>-001]
+
+cases:
+  - id: TC-<slug>-001
+    title: <Title>
+    category: happy-path
+    tier: T1
+    automatable: true
+    covers: [AC1]
+    user: officer
+    theme: Light
+    text_size: Default
+    data: { record: <name> }
+    steps:
+      - click:  { role: button, name: "<nav>", control: <btnNav> }
+      - anchor: { role: heading, name: "<screen title>" }
+      - population: { kind: ui.count, target: { role: listitem, within: { role: list, name: "<gallery label>" } }, expect: { min: 1 } }
+      - click:  { role: listitem, name_contains: "<record>" }
+      - fill:   { role: textbox, name: "<field>", control: <txtField>, value: "<value>" }
+      - click:  { role: button, name: "<action>", exact: true, control: <btnAction> }
+      - assert: { kind: ui.text, target: { text_contains: "<confirmation>" } }
+      - assert: { kind: dv.row, table: <entity set>, filter: "<column> eq '<record>'", expect: { status: 200, values: { <column>: "<value>" } } }
+    cleanup:
+      - dv_delete: { table: <entity set>, filter: "<column> eq '<record>'" }
+
+  - id: TC-<slug>-002
+    title: <Rule> is enforced
+    category: negative
+    tier: T1
+    automatable: true
+    covers: [R1]
+    falsifiable_by: "<the app behaviour that would make this fail>"
+    user: officer
+    steps:
+      - anchor: { role: heading, name: "<screen title>" }
+      - assert: { kind: ui.disabled, target: { role: button, name: "<action>", exact: true } }
+
+  - id: TC-<slug>-D-COL
+    title: <screen> uses the exact theme colours (only with a design rules file)
+    category: design
+    tier: T1
+    automatable: true
+    covers: [design-rules-<section>]
+    falsifiable_by: "any control with a hex or default Power Apps colour instead of a Th token"
+    steps:
+      - anchor: { role: heading, name: "<screen title>" }
+      - assert: { kind: style.color, target: { role: button, name: "<primary action>" }, property: background-color, token: Primary }
+      - assert: { kind: style.color, target: { role: button, name: "<primary action>" }, property: color, token: OnPrimary }
+      - assert: { kind: style.only_tokens, scope: screen }       # every colour on screen is a token value
+
+  - id: TC-<slug>-D-LARGE
+    title: <screen> fits at Large text
+    category: design
+    tier: T1
+    automatable: true
+    covers: [design-rules-<section>]
+    falsifiable_by: "a label or button whose text is cut off at Large text"
+    text_size: Large
+    steps:
+      - anchor: { role: heading, name: "<screen title>" }
+      - assert: { kind: layout.not_clipped, scope: screen }
+      - assert: { kind: style.font_size, target: { role: textbox, name: "<field>" }, fs: Input }   # always 16 px

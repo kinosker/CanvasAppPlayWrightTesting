@@ -1,0 +1,13 @@
+{
+  "appName": "<App Name>",
+  "appId": "<canvas app GUID>",
+  "playUrl": "https://apps.powerapps.com/play/e/<environment-id>/a/<app-id>?tenantId=<tenant-id>&hidenavbar=true",
+  "orgUrl": "https://<org>.crm.dynamics.com",
+  "environment": "<environment name – tenant>",
+  "environmentType": "<dev | test>",
+  "testUser": "<test account UPN, e.g. tester@contoso.onmicrosoft.com>",
+  "locale": "",
+  "timeZone": "",
+  "consoleIgnore": [],
+  "roles": {}
+}

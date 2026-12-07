@@ -1,0 +1,21 @@
+{
+  "stories": [
+    {
+      "id": "US-01",
+      "title": "<story title>",
+      "text": "As a <user>, I want <goal>, so that <benefit>.",
+      "criteria": {
+        "AC1": "<acceptance criterion 1>",
+        "R1": "(From the app) <rule found in the app source, e.g. a disabled button condition>"
+      },
+      "notes": "<agreed interpretations, e.g. label differences between story and app>"
+    }
+  ],
+  "cases": [
+    { "id": "TC-U-01", "story": "US-01", "type": "Unit", "screen": "Home", "req": "AC1", "priority": "High", "spec": "1-unit.spec.ts",
+      "scenario": "Home screen opens",
+      "preconditions": "Signed in as the test user",
+      "steps": ["Open the app"],
+      "expected": "Home is shown with at least one text; the app fills the window" }
+  ]
+}

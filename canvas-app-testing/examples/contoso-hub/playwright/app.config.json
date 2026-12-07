@@ -1,0 +1,9 @@
+{
+  "appName": "Contoso Hub",
+  "appId": "<guid>",
+  "playUrl": "https://apps.powerapps.com/play/e/<environment-id>/a/<guid>?tenantId=<tenant-id>&hidenavbar=true",
+  "orgUrl": "https://<org>.crm.dynamics.com",
+  "environment": "<environment name> – contoso",
+  "environmentType": "dev",
+  "testUser": "admin@contoso.onmicrosoft.com"
+}

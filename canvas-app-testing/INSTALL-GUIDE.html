@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install the Canvas App Testing skill</title>
+<style>
+  body { margin: 0; font: 15px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: #121A2B; background: #F4F5F8; }
+  header { background: #00205B; color: #fff; padding: 32px 24px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; color: #C4CEE3; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  main { padding: 24px; }
+  section { background: #fff; border: 1px solid #D5D9E0; border-radius: 12px; padding: 20px 24px; margin-bottom: 18px; }
+  h2 { margin: 0 0 8px; font-size: 19px; color: #00205B; display: flex; align-items: center; gap: 10px; }
+  h2 .n { width: 28px; height: 28px; border-radius: 50%; background: #00205B; color: #fff; font-size: 15px; display: grid; place-items: center; flex: none; }
+  h3 { margin: 16px 0 4px; font-size: 15px; }
+  p { margin: 6px 0; }
+  code { font-family: Consolas, Menlo, monospace; font-size: 13px; background: #E3E8F2; padding: 1px 5px; border-radius: 4px; }
+  .prompt { position: relative; background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 40px 16px 14px; white-space: pre-wrap; font: 13px/1.55 Consolas, Menlo, monospace; margin: 8px 0 4px; }
+  .copy { position: absolute; top: 8px; right: 8px; background: #334155; color: #fff; border: 0; border-radius: 6px; padding: 4px 12px; font-size: 12px; cursor: pointer; }
+  .copy:hover { background: #475569; }
+  .hint { color: #535C6D; font-size: 13px; }
+  .ft { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 8px 0 4px; font: 14px/1.4 Consolas, "Cascadia Mono", Menlo, monospace; }
+  .ft span { white-space: pre; background: #ECEEF2; border-radius: 4px; padding: 3px 10px; color: #121A2B; }
+  @media (max-width: 700px) { .ft { font-size: 12px; overflow-x: auto; } }
+  footer { text-align: center; color: #535C6D; font-size: 13px; padding: 0 24px 32px; }
+  ul { margin: 8px 0 4px; padding-left: 20px; }
+  details { margin-top: 16px; border-top: 1px solid #D5D9E0; padding-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: #00205B; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Install the Canvas App Testing skill <span style="font-size:15px;font-weight:400;color:#C4CEE3">v1.9.1</span></h1>
+  <p>Gives your AI agent the ability to turn a canvas app requirement into Playwright tests, screenshots and an Excel of results.</p>
+</div></header>
+
+<main class="wrap">
+
+<section class="intro">
+  <h2>What you're getting</h2>
+  <p>An <b>agent skill</b>: give your AI agent a canvas app requirement, and it creates Playwright tests, runs them, and gives you <b>screenshots</b> and an <b>Excel</b> of results. Anyone can re-run the tests later with one command.</p>
+
+  <h3>In the zip</h3>
+  <div class="ft">
+<span>📁 canvas-app-testing</span>
+<span>├─ 📄 SKILL.md                 ← what the AI agent follows</span>
+<span>├─ 📄 README.md                ← short overview</span>
+<span>├─ 📄 INSTALL-GUIDE.html       ← this page</span>
+<span>├─ 📁 references               ← detailed guidance for the agent</span>
+<span>├─ 📁 template                 ← test project copied for each app</span>
+<span>├─ 📁 scripts                  ← checks an existing test project against the template</span>
+<span>├─ 📁 examples</span>
+<span>│  └─ 📁 contoso-hub               ← worked example: 2 stories (incl. a form)</span>
+<span>└─ 📁 templates                ← plan / report templates (used by build skills)</span>
+  </div>
+
+  <h3>What it creates in your project: one folder per app</h3>
+  <div class="ft">
+<span>📁 tests</span>
+<span>├─ 📁 contoso-hub                  ← e.g. app "Contoso Hub": all its stories</span>
+<span>├─ 📁 expense-claims           ← e.g. app "Expense Claims": its own folder</span>
+<span>└─ 📁 &lt;your-app&gt;               ← named after your app (lower case, dashes)</span>
+<span>   ├─ 📄 README.md             ← what's tested, latest result, open findings</span>
+<span>   ├─ 📄 SETUP.md              ← how anyone runs it</span>
+<span>   ├─ 📁 playwright            ← test code and test cases (all stories)</span>
+<span>   ├─ 📁 screenshots           ← evidence, kept for every run</span>
+<span>   └─ 📁 test-cases            ← one Excel for the app, kept for every run</span>
+  </div>
+
+  <ul>
+    <li><b>Same app, new story</b> → added to that app's folder (one Excel for the app).</li>
+    <li><b>Different app</b> → new folder, named after the app.</li>
+    <li>Each folder runs on its own, for the whole app or one story at a time.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">1</span>Put the zip in your project</h2>
+  <p>Copy <code>canvas-app-testing.zip</code> into the <b>root folder of your project</b> (the folder you have open in VS Code or your agent). You can open it to look inside first.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Ask your AI agent to install it</h2>
+  <p>Open your AI agent (e.g. GitHub Copilot Chat in <b>Agent</b> mode, or Claude Code) and paste:</p>
+  <div class="prompt">Install the agent skill in canvas-app-testing.zip, which is in the root of this workspace.
+
+1. Work out where you load skills from: GitHub Copilot → .github/skills/ ; Claude Code → .claude/skills/ . If you're another agent, tell me and ask where to put it.
+2. List what's in the zip (folders, file count, any scripts) and wait for my OK. Then unzip it so the result is &lt;skills folder&gt;/canvas-app-testing/SKILL.md (no extra nested folder). If that folder already exists, ask me before replacing it.
+3. Keep the zip (I'll delete it myself).
+4. Check the install: SKILL.md exists and its "name" is canvas-app-testing, and the folders references/, template/ and examples/ exist. Tell me how many files were installed.
+5. Tell me if I need to reload the window or start a new chat for the skill to be picked up.</div>
+  <p class="hint">Reload / start a new chat if the agent says so.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Check it's ready</h2>
+  <p>In a new chat, paste:</p>
+  <div class="prompt">Do you have the canvas-app-testing skill? Read its SKILL.md and tell me which version it is, and in 5 short bullets what it does and what it will need from me.
+Then check this machine: run node --version and python --version (or python3 --version) and tell me if anything is missing (Node 20+ and Python 3 are needed).</div>
+  <p class="hint">If Node or Python is missing, install them (<code>nodejs.org</code>, <code>python.org</code>), then ask again.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Use it</h2>
+
+  <h3>Turn a requirement into tests</h3>
+  <div class="prompt">Use the canvas-app-testing skill to turn this requirement into test cases for my canvas app:
+
+&lt;paste the user story and acceptance criteria here&gt;</div>
+  <p class="hint">The agent asks for your app's link and environment, shows the test cases for approval, then builds and runs the tests. It asks you to sign in once in a browser window. If the app already has a folder in <code>tests/</code>, the new story is added to it.</p>
+
+  <h3>Add another story for an app that already has tests</h3>
+  <div class="prompt">Use the canvas-app-testing skill to add this story to the existing tests in tests/&lt;app&gt; (same app, same folder):
+
+&lt;paste the user story and acceptance criteria here&gt;</div>
+
+  <h3>Run the tests again later</h3>
+  <div class="prompt">Run the canvas app tests in tests/&lt;app&gt; and summarise the results from the Excel.</div>
+
+  <h3>The app changed, or a test failed</h3>
+  <div class="prompt">The &lt;screen&gt; in my app changed: &lt;what changed&gt;. Update the tests in tests/&lt;app&gt; using the canvas-app-testing skill and re-run them.</div>
+  <div class="prompt">Test &lt;TC-ID&gt; failed. Using the canvas-app-testing skill, find out whether it's an app defect or a test problem, and show me the evidence.</div>
+
+  <details>
+    <summary>Optional: run the tests yourself, without the agent</summary>
+    <p class="hint">In a terminal, in <code>tests/&lt;app&gt;/playwright</code>:</p>
+    <div class="ft">
+<span>npm run setup              ← first time on this machine</span>
+<span>npm run login              ← sign in once (again if tests say "Sign-in needed")</span>
+<span>npm run check              ← everything ready?</span>
+<span>npm test                   ← all tests for the app</span>
+<span>npm run test:quick         ← faster: no screen-size sweep</span>
+<span>npm run test:&lt;story&gt;       ← one story, e.g. npm run test:feedback</span>
+<span>npm run excel              ← rebuild the Excel (close it in Excel first)</span>
+    </div>
+    <p class="hint">Results: <code>tests/&lt;app&gt;/test-cases/</code> (Excel) and <code>screenshots/</code>. More in the folder's <code>SETUP.md</code>.</p>
+  </details>
+</section>
+
+</main>
+<footer>canvas-app-testing skill v1.9.1 · install guide</footer>
+
+<script>
+  document.querySelectorAll('.prompt').forEach(el => {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      const text = el.innerText.replace(/^Copy\s*/, '').replace(/Copy$/, '').trim();
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select & copy'; }
+      setTimeout(() => (b.textContent = 'Copy'), 1500);
+    });
+    el.appendChild(b);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "contoso-hub-tests",
+  "version": "1.0.0",
+  "description": "Playwright tests for the Contoso Hub canvas app",
+  "main": "index.js",
+  "scripts": {
+    "test": "node run.mjs full",
+    "test:quick": "node run.mjs quick",
+    "test:readability": "node run.mjs readability",
+    "test:rejudge": "node run.mjs rejudge",
+    "test:probe": "node run.mjs probe",
+    "test:feedback": "node run.mjs feedback",
+    "test:unit": "playwright test specs/1-unit.spec.ts",
+    "login": "node login.mjs",
+    "excel": "node -e \"require('child_process').spawnSync(process.platform==='win32'?'python':'python3',['export-excel.py'],{stdio:'inherit'})\"",
+    "report": "playwright show-report",
+    "check": "node check.mjs",
+    "setup": "npm install && npx playwright install chromium && node setup-python.mjs",
+    "logout": "node logout.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}
